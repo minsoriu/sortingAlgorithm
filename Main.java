@@ -8,17 +8,19 @@ public class Main {
         for (int i = 0; i < arr.length; i++) {
             arr[i] = sc.nextInt();
         }
-        boolean sorted = false;
-        while (!sorted) {
-            sorted = true;
-            for (int i = 1; i < 4; i++) {
+        int k = 1;
+        int len = 4;
+        while (k > 0) {
+            k = 0;
+            for (int i = 1; i < len; i++) {
                 if (arr[i] < arr[i - 1]) {
                     int temp = arr[i];
                     arr[i] = arr[i-1];
                     arr[i-1] = temp;
-                    sorted = false;
+                    k = i;
                 }
             }
+            len = k;
         }
         System.out.println("Отсортированный массив:");
         for (int arg : arr) {
